@@ -1,0 +1,11 @@
+.lake/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.png
+__pycache__/
+*.pyc
+certs/summary.json
+paper/*.json
