@@ -318,13 +318,19 @@ Attach a nonnegative envelope vector $u_F \in \Q_{\ge 0}^{|S_{\mathrm{flag}}|}$ 
 
 \begin{theorem}[Exact Vertex-Count-Coupled Two-Tier Case-2 Bound]
 \label{thm:case2}
-Suppose~\eqref{eq:env} holds. For every Case-2 subset $G_5 \subseteq V(Q_5)$ with total vertex count $V = |G_5| \in \{0, \dots, 32\}$, let $m_f$ ($0 \le m_f \le 5$) be the number of opposite pairs having one facet in $S_{\mathrm{flag}}$ and one in $\mathrm{Out}$, $m_e$ be the number having one in $S_{\mathrm{mid}}$ and one in $\mathrm{Out}$, and $m_o = 5 - m_f - m_e$ be the number having both facets in $\mathrm{Out}$. Defining
+Suppose~\eqref{eq:env} holds. For every Case-2 subset $G_5 \subseteq V(Q_5)$ with total vertex count $V = |G_5| \in \{0, \dots, 32\}$, let $m_f$ ($0 \le m_f \le 5$) be the number of opposite pairs having one facet in $S_{\mathrm{flag}}$ and one in $\mathrm{Out}$, $m_e$ be the number having one in $S_{\mathrm{mid}}$ and one in $\mathrm{Out}$, and $m_o = 5 - m_f - m_e$ be the number having both facets in $\mathrm{Out}$. Let $\mathcal{P}_{\mathrm{out}} := \{|c| : c \in \mathrm{Out}\}$, $\mathcal{P}_{\mathrm{mid}} := \{|c| : c \in S_{\mathrm{mid}}\}$, and $\mathcal{P}_{\mathrm{flag}} := \{|c| : c \in S_{\mathrm{flag}}\}$ be the supported vertex-count sets of the three tiers. Defining
 \begin{align*}
-  M_{\mathrm{out}}(p) &:= \max_{\substack{c \in \mathrm{Out} \\ |c| = p}} B_4(c), \qquad
-  M_{\mathrm{mid}}(p) := \max_{\substack{c \in S_{\mathrm{mid}} \\ |c| = p}} B_4(c), \qquad
-  M_{\mathrm{flag}}(m_f, p) := \max_{\substack{c \in S_{\mathrm{flag}} \\ |c| = p}} \!\left(B_4(c) + \frac{m_f - 1}{8}\,u_F(c)\right),
+  M_{\mathrm{out}}(p) &:= \max_{\substack{c \in \mathrm{Out} \\ |c| = p}} B_4(c) \quad (p \in \mathcal{P}_{\mathrm{out}}), &
+  M_{\mathrm{mid}}(p) &:= \max_{\substack{c \in S_{\mathrm{mid}} \\ |c| = p}} B_4(c) \quad (p \in \mathcal{P}_{\mathrm{mid}}), \\
+  M_{\mathrm{flag}}(m_f, p) &:= \max_{\substack{c \in S_{\mathrm{flag}} \\ |c| = p}} \!\left(B_4(c) + \frac{m_f - 1}{8}\,u_F(c)\right) & (m_f \in \{1,\dots,5\},\; p \in \mathcal{P}_{\mathrm{flag}}),
 \end{align*}
-and $P_{\mathrm{oo}}(V) := \max_{p_1+p_2=V}(M_{\mathrm{out}}(p_1)+M_{\mathrm{out}}(p_2))$, $P_{\mathrm{mid}}(V) := \max_{p_1+p_2=V}(M_{\mathrm{mid}}(p_1)+M_{\mathrm{out}}(p_2))$, $P_{\mathrm{fl}}(V, m_f) := \max_{p_1+p_2=V}(M_{\mathrm{flag}}(m_f, p_1)+M_{\mathrm{out}}(p_2))$, we have
+and taking maxima only over feasible cardinality pairs $(p_1, p_2)$ with $p_1 + p_2 = V$,
+\begin{align*}
+  P_{\mathrm{oo}}(V) &:= \max_{\substack{p_1, p_2 \in \mathcal{P}_{\mathrm{out}} \\ p_1 + p_2 = V}} \bigl(M_{\mathrm{out}}(p_1)+M_{\mathrm{out}}(p_2)\bigr), \qquad
+  P_{\mathrm{mid}}(V) := \max_{\substack{p_1 \in \mathcal{P}_{\mathrm{mid}},\, p_2 \in \mathcal{P}_{\mathrm{out}} \\ p_1 + p_2 = V}} \bigl(M_{\mathrm{mid}}(p_1)+M_{\mathrm{out}}(p_2)\bigr), \\
+  P_{\mathrm{fl}}(V, m_f) &:= \max_{\substack{p_1 \in \mathcal{P}_{\mathrm{flag}},\, p_2 \in \mathcal{P}_{\mathrm{out}} \\ p_1 + p_2 = V}} \bigl(M_{\mathrm{flag}}(m_f, p_1)+M_{\mathrm{out}}(p_2)\bigr) \qquad (m_f \in \{1,\dots,5\})
+\end{align*}
+(with any summand whose multiplicity $m_o$, $m_e$, or $m_f$ is zero omitted, and noting that whenever $m_o > 0$, $m_e > 0$, or $m_f > 0$ for an actual Case-2 configuration $G_5$, the corresponding feasible pair set is nonempty because $G_5$ itself witnesses a valid pair $(p_1, p_2)$), we have
 \begin{equation}
 \label{eq:c2}
   \Psi(G_5) \le \frac{1}{10}\!\left(m_o\,P_{\mathrm{oo}}(V) + m_e\,P_{\mathrm{mid}}(V) + m_f\,P_{\mathrm{fl}}(V, m_f)\right).
