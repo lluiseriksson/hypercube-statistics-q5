@@ -51,7 +51,7 @@
 \maketitle
 
 \begin{abstract}
-For integers $d \ge 1$ and $0 \le s \le 2^d$, the \emph{hypercube statistics constant} $\lambda(d, s)$ of Alon, Axenovich, and Goldwasser (\texttt{arXiv:2410.20498}, 2024) is the limiting maximum fraction $\lim_{n \to \infty} \max_{S \subseteq V(Q_n)} \Lambda(n, d, s, S)$ of $d$-dimensional subcubes of $Q_n = \{0,1\}^n$ containing exactly $s$ vertices of $S$. By complement symmetry $\lambda(d, s) = \lambda(d, 2^d - s)$ and the exact characterization $\lambda(d, s) = 1 \iff s \in \{0, 2^{d-1}, 2^d\}$, the nontrivial cases for $d \le 4$ are $s \in [1, 2^{d-1} - 1]$. Bodn\'ar and Pikhurko (\texttt{arXiv:2503.03408v3}, 2025) resolved $\lambda(3,2) = 8/9$, $\lambda(4,4) = 26/27$, and $\lambda(4,2) = 264/343$ via $Q_4$-level flag algebras, leaving eight open cases for $d \le 4$: $(2,1)$, $(3,1)$, $(3,3)$, $(4,1)$, $(4,3)$, $(4,5)$, $(4,6)$, and $(4,7)$. Having established certified full-$Q_5$ upper bounds for $(2,1)$ and $(3,1)$ in companion work (\texttt{ARR-2026-3GVWFBGJHR8XS93W}), we here complete a certified full-$Q_5$ sweep across \textbf{all six remaining open $d \in \{3, 4\}$ constants}, combining compact exact integer Gram certificates with two new explicit Hamming-code blowup lower bounds:
+For integers $d \ge 1$ and $0 \le s \le 2^d$, the \emph{hypercube statistics constant} $\lambda(d, s)$ of Alon, Axenovich, and Goldwasser (\texttt{arXiv:2410.20498}, 2024) is the limiting maximum fraction of $d$-dimensional subcubes of $Q_n = \{0,1\}^n$ containing exactly $s$ vertices of a subset $S \subseteq V(Q_n)$ as $n \to \infty$. By complement symmetry $\lambda(d, s) = \lambda(d, 2^d - s)$ and the exact characterization $\lambda(d, s) = 1 \iff s \in \{0, 2^{d-1}, 2^d\}$, the nontrivial cases for $d \le 4$ are $s \in [1, 2^{d-1} - 1]$. Bodn\'ar and Pikhurko (\texttt{arXiv:2503.03408v3}, 2025) resolved $\lambda(3,2) = 8/9$, $\lambda(4,4) = 26/27$, and $\lambda(4,2) = 264/343$ via $Q_4$-level flag algebras, leaving eight open cases for $d \le 4$: $(2,1)$, $(3,1)$, $(3,3)$, $(4,1)$, $(4,3)$, $(4,5)$, $(4,6)$, and $(4,7)$. Having established certified full-$Q_5$ upper bounds for $(2,1)$ and $(3,1)$ in companion work (\texttt{ARR-2026-3GVWFBGJHR8XS93W}), we here complete a certified full-$Q_5$ sweep across \textbf{all six remaining open $d \in \{3, 4\}$ constants}, combining compact exact integer Gram certificates with two new explicit Hamming-code blowup lower bounds:
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Six new certified full-$Q_5$ upper bounds} (improving every $Q_4$ numerical bound in Table~1 of~\cite{BodnarPikhurko2025}):
   $\lambda(3,3) \le \frac{8{,}422{,}139}{12{,}500{,}000} = 0.67377112 < \frac{27}{40}$ (closing $59.56\%$ of the gap from $0.6842325$ to $2/3$);
@@ -217,12 +217,12 @@ $(3,1)$\textsuperscript{$\dagger$} & $1/2$ ($\Z_4$ layer) & $0.61004261$ & $29{,
   \node[right, font=\scriptsize] at (9.68, 0.70) {$[0.4000,\, \mathbf{0.7125}]$ (prior $0.7270$; \textbf{+0.0146} cut)};
 
   % Legend (well-spaced, zero overlap)
-  \fill[orange!60] (0.0, 5.18) rectangle (0.45, 5.42);
-  \node[right, font=\scriptsize] at (0.52, 5.30) {Hamming lower-bound gain (Thm.~\ref{thm:lower})};
-  \fill[blue!18] (5.55, 5.18) rectangle (6.00, 5.42);
-  \node[right, font=\scriptsize] at (6.07, 5.30) {Remaining open interval};
-  \fill[green!55!black] (9.55, 5.18) rectangle (10.00, 5.42);
-  \node[right, font=\scriptsize] at (10.07, 5.30) {Full-$Q_5$ upper-bound gain (Thm.~\ref{thm:main})};
+  \fill[orange!60] (-0.3, 5.18) rectangle (0.15, 5.42);
+  \node[right, font=\scriptsize] at (0.22, 5.30) {Hamming lower-bound gain (Thm.~\ref{thm:lower})};
+  \fill[blue!18] (6.15, 5.18) rectangle (6.60, 5.42);
+  \node[right, font=\scriptsize] at (6.67, 5.30) {Open interval};
+  \fill[green!55!black] (9.20, 5.18) rectangle (9.65, 5.42);
+  \node[right, font=\scriptsize] at (9.72, 5.30) {Full-$Q_5$ upper-bound gain (Thm.~\ref{thm:main})};
 \end{tikzpicture}%
 }
 \caption{Two-sided tightening of the open intervals for all six remaining $d \in \{3, 4\}$ hypercube statistics constants. Orange bars show the new lower-bound gains from Theorem~\ref{thm:lower} over Alon--Axenovich--Goldwasser's $c(4,0)$ and $c(4,1)$ bounds; green bars show the certified full-$Q_5$ upper-bound gains from Theorem~\ref{thm:main} over Table~1 of Bodn\'ar--Pikhurko~\cite{BodnarPikhurko2025}.}
